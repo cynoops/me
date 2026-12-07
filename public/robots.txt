@@ -1,0 +1,5 @@
+User-agent: __usage_ai-training
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /

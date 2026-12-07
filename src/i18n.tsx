@@ -1,4 +1,4 @@
-import { ReactNode, createContext, useContext, useMemo } from "react";
+import { ReactNode, createContext, useContext, useEffect, useMemo } from "react";
 import translationsData from "./assets/translations.json";
 import { Locale } from "./types";
 import { usePersistentState } from "./hooks/usePersistentState";
@@ -40,6 +40,7 @@ function lookup(path: string, dictionary: Dictionary): string {
 export const TranslationProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocale] = usePersistentState<Locale>("me-locale", "en");
   const translations = translationsData[locale];
+  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
 
   const value = useMemo<TranslationContextValue>(
     () => ({
